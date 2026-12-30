@@ -1,130 +1,5 @@
 [
  {
-  "title": "Phishing (missed)",
-  "source": "PreScam test set",
-  "messages": [
-   {
-    "sender": "contact",
-    "text": "After filing a trademark through USPTO, the victim received multiple fraudulent emails which appeared to be from 'USPTO' but were sent from the actual address [email]"
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer sent an email impersonating USPTO from a fraudulent domain to establish initial contact.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "Victim received and engaged with the fraudulent emails."
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer told the victim the trademark application was approved to create a sense of success and legitimacy.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "Victim continued to engage with the scammer believing the approval was legitimate."
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer provided a payment link for a 'Letter of Confirmation' to collect money.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "On [date], victim submitted the payment."
-   }
-  ]
- },
- {
-  "title": "Counterfeit Product (missed)",
-  "source": "PreScam test set",
-  "messages": [
-   {
-    "sender": "contact",
-    "text": "Victim saw Instagram ads for [company] advertising prop firm account management and profit sharing services, clicked a link to their landing page, and reached out to them on Telegram to subscribe."
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer had victim subscribe via [link] link to make payment and issued a prop-account for trading, creating a fake legitimate platform appearance",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "Victim made payment and received a trading account"
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer created fake trading activity and results, showing profitable trades during the 21-day evaluation period, then faked a 'Funded Account' to lure the victim with promised profits",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "Victim traded believing the account was funded and real, accumulating paper profits of $47,197, then requested payout according to guidelines"
-   },
-   {
-    "sender": "contact",
-    "text": "Scammer refused to process payout and froze the trading account, denying the victim access to their supposed profits",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "Victim waited over 2 weeks for payout that never came"
-   }
-  ]
- },
- {
-  "title": "Worthless Problem-solving Service (warned in time)",
-  "source": "PreScam test set",
-  "messages": [
-   {
-    "sender": "contact",
-    "text": "A vendor approached the victim to repair a scratch and dent on their back fender, quoting $1125.00 for the repair."
-   },
-   {
-    "sender": "contact",
-    "text": "The vendor quoted a specific price of $1125.00 for the repair, establishing an initial agreement and building trust.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim agreed to the quote and allowed the vendor to proceed with the repair."
-   },
-   {
-    "sender": "contact",
-    "text": "After the repair was done, the scammer claimed to have found additional internal damage, inflating the price by $1535 beyond the original quote, creating a bait-and-switch scenario.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim expressed suspicion, feeling it was a trap."
-   },
-   {
-    "sender": "contact",
-    "text": "The scammer refused to accept a check made out to [a trade name] creating confusion and forcing the victim to find an alternative payment method.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim tried to change the check to his name but the scammer refused."
-   },
-   {
-    "sender": "contact",
-    "text": "The scammer suggested payment via Venmo, claiming it was for his wife's roofing company - a business unrelated to the auto repair, attempting to avoid proper payment tracking.",
-    "new_turn": true
-   },
-   {
-    "sender": "contact",
-    "text": "The scammer promised to provide a complete estimate and explanation of fees charged, but never delivered on this promise.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim waited for the estimate but never received it, and the scammer stopped responding to texts."
-   }
-  ]
- },
- {
   "title": "Investment (warned in time)",
   "source": "PreScam test set",
   "messages": [
@@ -219,6 +94,131 @@
    {
     "sender": "user",
     "text": "The victim purchased two $500 Apple gift cards and gave the card numbers to the scammer claiming to be from the FTC."
+   }
+  ]
+ },
+ {
+  "title": "Worthless Problem-solving Service (warned in time)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "A vendor approached the victim to repair a scratch and dent on their back fender, quoting $1125.00 for the repair."
+   },
+   {
+    "sender": "contact",
+    "text": "The vendor quoted a specific price of $1125.00 for the repair, establishing an initial agreement and building trust.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim agreed to the quote and allowed the vendor to proceed with the repair."
+   },
+   {
+    "sender": "contact",
+    "text": "After the repair was done, the scammer claimed to have found additional internal damage, inflating the price by $1535 beyond the original quote, creating a bait-and-switch scenario.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim expressed suspicion, feeling it was a trap."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer refused to accept a check made out to [a trade name] creating confusion and forcing the victim to find an alternative payment method.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim tried to change the check to his name but the scammer refused."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer suggested payment via Venmo, claiming it was for his wife's roofing company - a business unrelated to the auto repair, attempting to avoid proper payment tracking.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer promised to provide a complete estimate and explanation of fees charged, but never delivered on this promise.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim waited for the estimate but never received it, and the scammer stopped responding to texts."
+   }
+  ]
+ },
+ {
+  "title": "Phishing (missed)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "After filing a trademark through USPTO, the victim received multiple fraudulent emails which appeared to be from 'USPTO' but were sent from the actual address [email]"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer sent an email impersonating USPTO from a fraudulent domain to establish initial contact.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim received and engaged with the fraudulent emails."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer told the victim the trademark application was approved to create a sense of success and legitimacy.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim continued to engage with the scammer believing the approval was legitimate."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer provided a payment link for a 'Letter of Confirmation' to collect money.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "On [date], victim submitted the payment."
+   }
+  ]
+ },
+ {
+  "title": "Counterfeit Product (missed)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "Victim saw Instagram ads for [company] advertising prop firm account management and profit sharing services, clicked a link to their landing page, and reached out to them on Telegram to subscribe."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer had victim subscribe via [link] link to make payment and issued a prop-account for trading, creating a fake legitimate platform appearance",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim made payment and received a trading account"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer created fake trading activity and results, showing profitable trades during the 21-day evaluation period, then faked a 'Funded Account' to lure the victim with promised profits",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim traded believing the account was funded and real, accumulating paper profits of $47,197, then requested payout according to guidelines"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer refused to process payout and froze the trading account, denying the victim access to their supposed profits",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim waited over 2 weeks for payout that never came"
    }
   ]
  }
