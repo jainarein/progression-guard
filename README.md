@@ -21,6 +21,7 @@ Open http://localhost:8000. This works before training, using text signals only.
 python scripts/download_data.py --calls
 python train.py
 python scripts/false_alarms.py data/calls
+python scripts/real_messages.py
 ```
 
 `train.py` writes `RESULTS.md`, the model and the demo cases. `false_alarms.py` writes `FALSE_ALARMS.md`. Restart the server afterwards.
@@ -44,14 +45,16 @@ python scripts/false_alarms.py data/calls
 | **Combined (verify or stronger)** | **68.6%** | **2.52** | **57.5%** |
 | Combined (payment hold) | 46.3% | 2.21 | 33.9% |
 
-**False alarms**, on 1,600 AI-generated calls:
+**False alarms on real messages**: of 4,518 real, normal text messages (UCI SMS Spam Collection), 17 (0.4%) triggered a verification prompt and none a payment hold. Messages were scored one at a time with text signals only, which is easier than a long chat.
+
+**False alarms on full conversations**, using 1,600 AI-generated calls:
 
 | Calls | Told to verify, or stronger | Payment hold |
 |---|---|---|
 | Normal (800) | 12.6% | 4.2% |
 | Scam (800) | 88.0% | 69.2% |
 
-Signals do most of the work. Adding the risk model warns 5.6 points more scams in time, for 2.7 points more interrupted turns. The combined policy still misses 31.4% of scams. Rounds of notice are averaged over warned conversations only. Full output: `RESULTS.md` and `FALSE_ALARMS.md`.
+Signals do most of the work. Adding the risk model warns 5.6 points more scams in time, for 2.7 points more interrupted turns. The combined policy still misses 31.4% of scams. Rounds of notice are averaged over warned conversations only. Full output: `RESULTS.md`, `REAL_MESSAGES.md` and `FALSE_ALARMS.md`.
 
 ## How it works
 
@@ -68,6 +71,7 @@ The risk model learns from scams only, so its score means "if this is a scam, ho
 ## Data
 
 - **PreScam** (Sun et al., COLM 2026): 11,573 conversations that LLMs structured from real BBB Scam Tracker reports. Licence CC BY-NC 4.0, for research and defensive use only. https://huggingface.co/datasets/Sweson/PreScam
+- **SMS Spam Collection** (Almeida and Hidalgo, UCI): real text messages, used only to check false alarms. Licence CC BY 4.0. https://doi.org/10.24432/C5CC84
 - **BothBosu/multi-agent-scam-conversation**: AI-generated calls, used only to check false alarms. Check its licence on Hugging Face before redistributing it.
 
 The model and `artifacts/demo_cases.json` derive from PreScam, so keep the credit and the non-commercial limit. Demo cases have emails, links and long numbers removed; read them for names before publishing.
@@ -83,7 +87,7 @@ The model and `artifacts/demo_cases.json` derive from PreScam, so keep the credi
 - Training text is mostly third-person summaries of reports, not raw chat logs. Live-chat accuracy may be lower; AUC was 81.4 using victims' quoted words, but turns without a quote fell back to the summary.
 - The dataset is mainly North American and in English. The signals have not been validated on Indian or Hinglish chats.
 - Stage signals are hand-written patterns and will miss unusual wording.
-- Normal-chat false alarms are measured on synthetic calls.
+- False alarms were checked on real single messages and synthetic full calls, not on real full conversations.
 - Interventions are simulated. Nothing here blocks a real payment, and no user study has tested whether people follow the advice.
 - There are no timestamps or account ages in the data, so neither is used.
 

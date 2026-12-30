@@ -32,7 +32,7 @@
    },
    {
     "sender": "user",
-    "text": "On 4/24/25, victim submitted the payment."
+    "text": "On [date], victim submitted the payment."
    }
   ]
  },
@@ -42,7 +42,7 @@
   "messages": [
    {
     "sender": "contact",
-    "text": "Victim saw Instagram ads for AlgoPlusAI/TradingPlusAI advertising prop firm account management and profit sharing services, clicked a link to their landing page, and reached out to them on Telegram to subscribe."
+    "text": "Victim saw Instagram ads for [company] advertising prop firm account management and profit sharing services, clicked a link to their landing page, and reached out to them on Telegram to subscribe."
    },
    {
     "sender": "contact",
@@ -74,62 +74,6 @@
   ]
  },
  {
-  "title": "Other (warned in time)",
-  "source": "PreScam test set",
-  "messages": [
-   {
-    "sender": "contact",
-    "text": "The victim saw Warrior Babe advertisements on social media targeting mature women in menopause as weight loss experts. The victim requested information on July 13, 2024, and received a call back from a sales representative."
-   },
-   {
-    "sender": "contact",
-    "text": "The sales rep used high-pressure tactics, refusing to provide any information unless all 'decision-makers' were on the call.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim shared their specific needs - requiring a coach with knowledge working with menopausal women, mentioned being under medical care, and having tried many different approaches."
-   },
-   {
-    "sender": "contact",
-    "text": "After presenting the program, the sales rep assured the victim that Warrior Babe worked and could support her specific needs for menopausal women.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim expressed concern about the high cost ($6500) stating it was very high and unaffordable."
-   },
-   {
-    "sender": "contact",
-    "text": "The sales rep convinced the victim to agree to pay $3250 upfront with the remaining $3250 due in 30 days.",
-    "new_turn": true
-   },
-   {
-    "sender": "contact",
-    "text": "The assigned coach provided generic meal plans that could be found online through Google, not the promised menopause-specific plans. The platform was buggy and required members to have a public My Fitness Pal account.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "From the first week, the victim started to doubt whether the program was legitimate and could see they were not addressing the issues specifically detailed in the conversation."
-   },
-   {
-    "sender": "contact",
-    "text": "After 30 days, the victim received no menopause-specific meal plans and was directed to free online videos. The victim had gained weight on the program.",
-    "new_turn": true
-   },
-   {
-    "sender": "user",
-    "text": "The victim contacted customer service for the third time to complain the program was not what they advertised."
-   },
-   {
-    "sender": "contact",
-    "text": "Customer service agreed to a pro-rated refund but deducted $1197, claiming $697 for the first month plus $500 for a saliva test kit that was not disclosed upfront.",
-    "new_turn": true
-   }
-  ]
- },
- {
   "title": "Worthless Problem-solving Service (warned in time)",
   "source": "PreScam test set",
   "messages": [
@@ -157,7 +101,7 @@
    },
    {
     "sender": "contact",
-    "text": "The scammer refused to accept a check made out to 'dent guy,' creating confusion and forcing the victim to find an alternative payment method.",
+    "text": "The scammer refused to accept a check made out to [a trade name] creating confusion and forcing the victim to find an alternative payment method.",
     "new_turn": true
    },
    {
@@ -186,7 +130,7 @@
   "messages": [
    {
     "sender": "contact",
-    "text": "The victim was lured through a Facebook ad featuring Billionaire Bill Ackman. When clicking the ad, they were directed to a WhatsApp account where they requested stock signal information."
+    "text": "The victim was lured through a Facebook ad featuring [a well-known investor]. When clicking the ad, they were directed to a WhatsApp account where they requested stock signal information."
    },
    {
     "sender": "contact",
@@ -208,12 +152,12 @@
    },
    {
     "sender": "contact",
-    "text": "The scammers mandated purchasing ICZOOM Group Inc. (IZM) at a specific price, required screenshot proof, and claimed it was being acquired by Lam Research with instructions to sell together when announced.",
+    "text": "The scammers mandated purchasing [stock] at a specific price, required screenshot proof, and claimed it was being acquired by [company] with instructions to sell together when announced.",
     "new_turn": true
    },
    {
     "sender": "user",
-    "text": "The victim complied and purchased IZM, later seeing it go up 80-100% before the crash."
+    "text": "The victim complied and purchased [stock], later seeing it go up 80-100% before the crash."
    },
    {
     "sender": "contact",
