@@ -4,6 +4,16 @@ Most scam detectors ask whether a message is a scam. This project asks **how clo
 
 It scores each turn of a conversation, shows which stage it has reached (contact, trust-building, platform migration, request, coercion, loss) and maps that to one of five interventions.
 
+**Live demo:** https://progression-guard.onrender.com
+
+It addresses Track 1 (Project Doomsday) as an AI-based threat detection and response system for **social engineering**, where attackers target people instead of software:
+
+- **Detect:** score each chat for escalation towards money or credential theft.
+- **Identify:** mark the device as likely compromised when the text shows money or details were given.
+- **Respond:** recommend and simulate actions, from an alert to holding links and payments.
+
+It protects one user's device at a time. It does not inspect network traffic.
+
 ## Run it (Windows)
 
 ```

@@ -31,7 +31,7 @@ form{display:grid;gap:8px;margin-top:12px}textarea{width:100%;resize:vertical}fo
 .side{display:grid;gap:16px}
 #act{border:3px solid var(--c);border-radius:8px;padding:14px 16px;background:var(--panel)}
 #at{color:var(--c);font-size:26px;line-height:1.2;font-weight:700;margin:2px 0 6px}
-#scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}#scale i{height:8px;border-radius:2px;background:var(--line)}#scale i.on{background:var(--c)}
+#st{margin-top:12px}#sv{color:var(--c)}#scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}#scale i{height:8px;border-radius:2px;background:var(--line)}#scale i.on{background:var(--c)}
 .ends{display:flex;justify-content:space-between}
 #why{margin:6px 0 0;padding-left:20px}
 #meter{position:relative;height:16px;background:var(--line);border-radius:3px;margin:10px 0 6px}#fill{height:100%;width:0;background:var(--accent);border-radius:3px}
@@ -42,7 +42,7 @@ form{display:grid;gap:8px;margin-top:12px}textarea{width:100%;resize:vertical}fo
 </head>
 <body><div class="wrap" id="root">
 <h1>Progression Guard</h1>
-<p class="lead">Scams build up step by step. This tool reads a chat as it happens and tells the person what to do <strong>before</strong> they lose money.</p>
+<p class="lead">Attackers often trick the person instead of hacking the device. This tool detects these social engineering attacks as they build up, and responds <strong>before</strong> money or account details are lost.</p>
 <div class="bar"><select id="case" aria-label="Choose a chat"></select>
 <button class="main" id="step">Next message</button><button id="play">Auto-play</button><button id="reset">Start again</button></div>
 <ol id="track" aria-label="How far the scam has gone"></ol>
@@ -53,6 +53,7 @@ form{display:grid;gap:8px;margin-top:12px}textarea{width:100%;resize:vertical}fo
 <div><button type="button" data-who="contact">Other person says this</button><button type="button" data-who="user">I say this</button></div></form></section>
 <div class="side">
 <section id="act" aria-live="polite"><p class="soft">What the person is told to do</p><p id="at"></p><p id="ad"></p>
+<p id="st"><span class="soft">Device status:</span> <strong id="sv"></strong></p><p id="rs"><span class="soft">Response (simulated):</span> <span id="rv"></span></p>
 <div id="scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="soft ends"><span>No action</span><span>Strongest action</span></p></section>
 <section class="panel"><h2>Why it says this</h2><p id="none" class="soft"></p><ul id="why"></ul></section>
 <section class="panel"><h2>ML model: how close is the final step?</h2><p id="risk"></p>
@@ -67,6 +68,7 @@ const $=i=>document.getElementById(i),
 S=[["contact","1. First contact"],["trust","2. Builds trust"],["migration","3. Moves to another app"],["request","4. Asks for money or details"],["coercion","5. Adds pressure"],["loss","6. Money or details given"]],
 WHY={trust:"Is trying to win trust",migration:"Mentions another app or remote access",request:"Asks about money or private details",coercion:"Is applying pressure",loss:"Money or details may have been given"},
 NAMES={"Investment offer":"Investment scam","Fake police call":"Fake police scam","Normal chat: rent":"Normal chat with a landlord","Normal message: bank advice":"Normal message from a bank"};
+const ST=["Safe","Watch","Under attack","Under attack","Likely compromised"],RS=["None needed","Alert shown to the user","User asked to verify the contact","Links held and conversation paused","Payments and links held, evidence ready to save"];
 let cases=[],status={},cur=null,msgs=[],tl=[],shown=0,timer=null,run=0;
 const own=()=>$("case").value=="own",real=()=>!!cur&&cur.source.startsWith("PreScam"),normal=()=>!!cur&&cur.title.startsWith("Normal");
 const post=async(u,b)=>{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw Error("the server returned "+r.status);return r.json()};
@@ -87,6 +89,7 @@ function draw(){
  chat.scrollTop=chat.scrollHeight;
  $("track").replaceChildren(...S.map(([k,n])=>el("li",c&&(k=="contact"||c.signals[k])?"hit"+(c.stage==k?" cur":""):"",n)));
  $("at").textContent=c?c.title:"Not started";$("ad").textContent=c?c.action:"The advice appears here and gets stronger as the danger grows.";
+ $("st").hidden=$("rs").hidden=!c;$("sv").textContent=ST[lv];$("rv").textContent=RS[lv];
  [...$("scale").children].forEach((i,k)=>i.className=c&&k<=lv?"on":"");
  const ws=c?S.filter(([k])=>k!="contact"&&c.signals[k]):[];
  $("why").replaceChildren(...ws.map(([k])=>el("li","",WHY[k]+": “"+c.signals[k].slice(-2).join("”, “")+"”")));
