@@ -6,12 +6,12 @@ Online financial scams rarely succeed in one message. They progress through cont
 
 ## Two-minute demo
 
-1. **Problem (20 s):** "Most scam detectors ask whether a message is a scam. Ours asks how close this conversation is to causing harm, and steps in before it does."
-2. **Play a PreScam case (40 s):** point to the stage list, the risk line and the moment the action changes.
-3. **Play a normal chat (15 s):** nothing fires.
-4. **Show a missed case (15 s):** say what the system gets wrong.
-5. **Results (20 s):** "We warn in about 7 of 10 scams before the final stage, about two and a half rounds ahead. On normal test calls, about 1 in 24 gets a payment hold."
-6. **Close (10 s):** download the evidence file.
+1. **Problem (15 s):** "Scams don't happen in one message. They build up. Most detectors ask whether a message is a scam. Ours asks how close this chat is to causing harm, and steps in before it does."
+2. **Investment scam, using Next message (45 s):** at "Telegram", the advice becomes "Stay alert". At "deposit ₹5000", it becomes "Verify first". Say: "The victim hasn't paid yet. This is where we step in." At the end, read out the result box. This is an example we wrote.
+3. **Normal chat with a landlord (10 s):** "An ordinary chat, and it stays quiet."
+4. **Real victim reports: Investment (20 s):** "This comes from a real report the model never saw in training. The warning comes just before the victim invests everything."
+5. **Real victim reports: Phishing (10 s):** "Here is one we miss."
+6. **Results (20 s):** "We warn in about 7 of 10 scams before the final stage. On 4,518 real, normal text messages, 0.4% triggered a warning. On longer AI-generated normal calls, it was 12.6%."
 
 ## Likely questions
 
