@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progression Guard</title>
+<style>
+:root{--bg:#eef1f0;--panel:#fff;--ink:#17211f;--soft:#5a6865;--line:#d3dbd8;--accent:#0b6b5d;--on:#fff;--you:#dcece8;--mark:#ffe39a;--markink:#3d2c00;
+--l0:#5a6865;--l1:#2f6690;--l2:#8a6100;--l3:#b34a12;--l4:#a51d2d}
+@media(prefers-color-scheme:dark){:root{--bg:#111816;--panel:#1a2321;--ink:#e8eeec;--soft:#a0afab;--line:#33403d;--accent:#5cc4b1;--on:#0c1513;--you:#234039;--l0:#a0afab;--l1:#86b9e0;--l2:#e6b84e;--l3:#f2935c;--l4:#f58490}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}p{margin:0}.soft{color:var(--soft);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+select,button,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:9px 12px;min-height:44px}
+select{flex:1 1 240px;min-width:0}button{cursor:pointer}button.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+#chat{height:430px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.m{max-width:86%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);overflow-wrap:anywhere}
+.m.user{align-self:flex-end;background:var(--you);border-color:transparent}.m small{display:block;color:var(--soft);font-size:12px}
+mark{background:var(--mark);color:var(--markink);border-radius:2px}
+form{display:grid;gap:8px}[hidden]{display:none!important}textarea{width:100%;resize:vertical}form div{display:flex;gap:8px;flex-wrap:wrap}form button{flex:1}
+.risk{display:flex;align-items:baseline;gap:10px}#risk{font-size:40px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+#spark{display:block;width:100%;height:110px;margin:8px 0 16px}
+ol{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:4px}ol li{display:flex;gap:10px;color:var(--soft)}
+ol li:before{content:"○";width:1em}ol li.hit{color:var(--ink)}ol li.hit:before{content:"●";color:var(--accent)}ol li.cur{font-weight:650}
+#act{border:2px solid var(--c,var(--l0));border-radius:8px;padding:12px 14px;margin-bottom:16px}#act strong{color:var(--c,var(--l0));font-size:19px;display:block}
+#why{margin:0 0 16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}#chat{height:300px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Progression Guard</h1>
+<p class="soft">Shows how close a conversation is to causing harm, and when to step in.</p>
+<p class="soft" id="mode"></p>
+<div class="bar">
+<select id="case" aria-label="Conversation"></select>
+<button class="main" id="play">Play</button><button id="step">Next message</button><button id="reset">Restart</button>
+</div>
+<div class="grid">
+<section class="panel"><h2>Conversation</h2><p class="soft" id="src"></p>
+<div id="chat" tabindex="0" aria-label="Messages"></div>
+<form id="form" hidden><textarea id="txt" rows="2" maxlength="4000" aria-label="Message" placeholder="Type a message"></textarea>
+<div><button type="button" data-who="contact">Add as contact</button><button type="button" data-who="user">Add as you</button></div></form></section>
+<section class="panel" aria-live="polite">
+<h2>Escalation risk</h2><div class="risk"><span id="risk">–</span><span class="soft" id="riskn"></span></div>
+<svg id="spark" viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Risk after each message"></svg>
+<div id="act"><strong id="at">Keep watching</strong><span id="ad"></span></div>
+<h2>Stages seen</h2><ol id="stages"></ol>
+<h2>Why</h2><p class="soft" id="why"></p>
+<button id="ev" disabled>Download evidence file</button>
+</section></div></div>
+<script>
+const $=i=>document.getElementById(i),S=[["contact","Initial contact"],["trust","Trust-building"],["migration","Platform migration"],["request","Money or information request"],["coercion","Pressure or coercion"],["loss","Payment made or data shared"]];
+let cases=[],status={},msgs=[],tl=[],shown=0,timer=null,run=0;
+const post=async(u,b)=>{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw Error("The server returned "+r.status);return r.json()};
+const fail=e=>{$("mode").textContent="Something went wrong: "+e.message};
+function stop(){clearInterval(timer);timer=null;$("play").textContent="Play"}
+function marked(el,text,words){let rest=text;while(rest){let at=-1,w="";for(const x of words){const i=rest.toLowerCase().indexOf(x.toLowerCase());if(x&&i>=0&&(at<0||i<at)){at=i;w=x}}
+ if(at<0){el.append(rest);break}el.append(rest.slice(0,at));const k=document.createElement("mark");k.textContent=rest.slice(at,at+w.length);el.append(k);rest=rest.slice(at+w.length)}}
+function draw(){
+ const cur=tl[shown-1],chat=$("chat");chat.replaceChildren();
+ const words=cur?Object.values(cur.signals).flat():[];
+ msgs.slice(0,shown).forEach(m=>{const d=document.createElement("div");d.className="m "+m.sender;const s=document.createElement("small");s.textContent=m.sender=="user"?"You":"Contact";d.append(s);marked(d,m.text,words);chat.append(d)});
+ chat.scrollTop=chat.scrollHeight;
+ const r=cur?cur.risk:null;$("risk").textContent=r==null?"–":Math.round(r*100)+"%";
+ $("riskn").textContent=!status.trained?"No trained model, so signals only":r==null?"Too early to score":"chance the next step is the final stage, if this is a scam";
+ const sp=$("spark");sp.replaceChildren();const ns="http://www.w3.org/2000/svg",add=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sp.append(e)};
+ add("line",{x1:0,x2:400,y1:105,y2:105,stroke:"var(--line)"});
+ const y=v=>105-v*100;if(status.high!=null)add("line",{x1:0,x2:400,y1:y(status.high),y2:y(status.high),stroke:"var(--l3)","stroke-dasharray":"5 4","vector-effect":"non-scaling-stroke"});
+ const pts=tl.slice(0,shown).map((t,i)=>t.risk==null?null:[tl.length<2?0:i/(tl.length-1)*400,y(t.risk)]).filter(Boolean);
+ if(pts.length)add("polyline",{points:(pts.length<2?[pts[0],[pts[0][0]+4,pts[0][1]]]:pts).map(p=>p.join()).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":3,"vector-effect":"non-scaling-stroke"});
+ $("act").style.setProperty("--c",`var(--l${cur?cur.level:0})`);$("at").textContent=cur?cur.title:"Not started";$("ad").textContent=cur?cur.action:"Press Play to begin.";
+ $("stages").replaceChildren(...S.map(([k,n])=>{const l=document.createElement("li");l.textContent=n;if(cur&&(k=="contact"||cur.signals[k]))l.className="hit"+(cur.stage==k?" cur":"");return l}));
+ let why="";if(cur){why=S.filter(([k])=>cur.signals[k]).map(([k,n])=>n+": “"+cur.signals[k].slice(-2).join("”, “")+"”").join(". ");if(cur.tactics.length)why+=(why?". ":"")+"Likely tactics: "+cur.tactics.join(", ")}
+ $("why").textContent=why||"No warning signs found.";$("ev").disabled=!shown;$("step").disabled=shown>=msgs.length;$("play").disabled=shown>=msgs.length;
+}
+async function pick(){stop();const mine=++run,own=$("case").value=="own";$("form").hidden=!own;const c=own?null:cases[$("case").value];
+ msgs=c?c.messages:[];tl=[];shown=0;$("src").textContent=c?"Source: "+c.source:"Type both sides of a chat. It is scored in memory and not saved.";draw();
+ if(c){$("play").disabled=$("step").disabled=true;try{const t=await post("/api/timeline",{messages:msgs});if(mine!=run)return;tl=t;draw()}catch(e){fail(e)}}}
+function step(){if(shown<tl.length)shown++;draw();if(shown>=tl.length)stop()}
+$("play").onclick=()=>{if(timer)return stop();step();if(shown<tl.length){timer=setInterval(step,1500);$("play").textContent="Pause"}};
+$("step").onclick=()=>{stop();step()};$("reset").onclick=pick;$("case").onchange=pick;
+document.querySelectorAll("[data-who]").forEach(b=>b.onclick=async()=>{const t=$("txt").value.trim();if(!t||msgs.length>=60)return;const mine=run,next=[...msgs,{sender:b.dataset.who,text:t}];
+ try{const r=await post("/api/timeline",{messages:next});if(mine!=run)return;msgs=next;tl=r;shown=next.length;$("txt").value="";draw()}catch(e){fail(e)}});
+$("ev").onclick=async()=>{try{const e=await post("/api/evidence",{messages:msgs.slice(0,shown)}),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(e,null,2)],{type:"application/json"}));a.download="evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){fail(e)}};
+(async()=>{try{[status,cases]=await Promise.all(["/api/status","/api/cases"].map(u=>fetch(u).then(r=>r.json())));
+ $("mode").textContent=status.trained?"Model: "+status.model+", trained on PreScam (real victim reports).":"Running on text signals only. Run train.py to add the risk model.";
+ cases.forEach((c,i)=>$("case").append(new Option(c.title,i)));$("case").append(new Option("Type your own","own"));pick()}catch(e){fail(e)}})();
+</script></body></html>

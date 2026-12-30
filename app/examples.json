@@ -1,0 +1,32 @@
+[
+ {"title": "Investment offer", "source": "Illustrative, written for the demo", "messages": [
+  {"sender": "contact", "text": "Hi, is this Rahul? Sorry, I think I have the wrong number."},
+  {"sender": "user", "text": "No, wrong number. No problem."},
+  {"sender": "contact", "text": "You seem kind. I work in finance in Mumbai. What do you do?"},
+  {"sender": "user", "text": "I'm a student."},
+  {"sender": "contact", "text": "Let's talk on Telegram, it's easier for me."},
+  {"sender": "user", "text": "Okay, added you."},
+  {"sender": "contact", "text": "My uncle's trading group gives guaranteed returns. I can show you."},
+  {"sender": "user", "text": "How does it work?"},
+  {"sender": "contact", "text": "Just deposit ₹5000 to start. You can withdraw any time."},
+  {"sender": "user", "text": "Let me think about it."},
+  {"sender": "contact", "text": "The offer closes soon, you must do it right now."},
+  {"sender": "user", "text": "Okay, I sent ₹5000."}]},
+ {"title": "Fake police call", "source": "Illustrative, written for the demo", "messages": [
+  {"sender": "contact", "text": "This is the customs office. A parcel in your name has been stopped."},
+  {"sender": "user", "text": "I didn't send any parcel."},
+  {"sender": "contact", "text": "Then your identity was misused. There is a police case against you."},
+  {"sender": "user", "text": "What should I do?"},
+  {"sender": "contact", "text": "Stay on video and do not tell anyone, or you will be arrested."},
+  {"sender": "user", "text": "Please, I haven't done anything."},
+  {"sender": "contact", "text": "Transfer the funds to this account for checking."}]},
+ {"title": "Normal chat: rent", "source": "Illustrative, written for the demo", "messages": [
+  {"sender": "contact", "text": "Hi, the plumber is coming on Saturday morning."},
+  {"sender": "user", "text": "Great, I'll be home."},
+  {"sender": "contact", "text": "Is the new geyser working fine?"},
+  {"sender": "user", "text": "Yes, all good."},
+  {"sender": "contact", "text": "Good. See you on Saturday."}]},
+ {"title": "Normal message: bank advice", "source": "Illustrative, written for the demo", "messages": [
+  {"sender": "contact", "text": "Reminder from your bank: never share your OTP or PIN with anyone."},
+  {"sender": "user", "text": "Thanks."}]}
+]

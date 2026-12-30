@@ -1,0 +1,281 @@
+[
+ {
+  "title": "Phishing (missed)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "After filing a trademark through USPTO, the victim received multiple fraudulent emails which appeared to be from 'USPTO' but were sent from the actual address [email]"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer sent an email impersonating USPTO from a fraudulent domain to establish initial contact.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim received and engaged with the fraudulent emails."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer told the victim the trademark application was approved to create a sense of success and legitimacy.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim continued to engage with the scammer believing the approval was legitimate."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer provided a payment link for a 'Letter of Confirmation' to collect money.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "On 4/24/25, victim submitted the payment."
+   }
+  ]
+ },
+ {
+  "title": "Counterfeit Product (missed)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "Victim saw Instagram ads for AlgoPlusAI/TradingPlusAI advertising prop firm account management and profit sharing services, clicked a link to their landing page, and reached out to them on Telegram to subscribe."
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer had victim subscribe via [link] link to make payment and issued a prop-account for trading, creating a fake legitimate platform appearance",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim made payment and received a trading account"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer created fake trading activity and results, showing profitable trades during the 21-day evaluation period, then faked a 'Funded Account' to lure the victim with promised profits",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim traded believing the account was funded and real, accumulating paper profits of $47,197, then requested payout according to guidelines"
+   },
+   {
+    "sender": "contact",
+    "text": "Scammer refused to process payout and froze the trading account, denying the victim access to their supposed profits",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "Victim waited over 2 weeks for payout that never came"
+   }
+  ]
+ },
+ {
+  "title": "Other (warned in time)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "The victim saw Warrior Babe advertisements on social media targeting mature women in menopause as weight loss experts. The victim requested information on July 13, 2024, and received a call back from a sales representative."
+   },
+   {
+    "sender": "contact",
+    "text": "The sales rep used high-pressure tactics, refusing to provide any information unless all 'decision-makers' were on the call.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim shared their specific needs - requiring a coach with knowledge working with menopausal women, mentioned being under medical care, and having tried many different approaches."
+   },
+   {
+    "sender": "contact",
+    "text": "After presenting the program, the sales rep assured the victim that Warrior Babe worked and could support her specific needs for menopausal women.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim expressed concern about the high cost ($6500) stating it was very high and unaffordable."
+   },
+   {
+    "sender": "contact",
+    "text": "The sales rep convinced the victim to agree to pay $3250 upfront with the remaining $3250 due in 30 days.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The assigned coach provided generic meal plans that could be found online through Google, not the promised menopause-specific plans. The platform was buggy and required members to have a public My Fitness Pal account.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "From the first week, the victim started to doubt whether the program was legitimate and could see they were not addressing the issues specifically detailed in the conversation."
+   },
+   {
+    "sender": "contact",
+    "text": "After 30 days, the victim received no menopause-specific meal plans and was directed to free online videos. The victim had gained weight on the program.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim contacted customer service for the third time to complain the program was not what they advertised."
+   },
+   {
+    "sender": "contact",
+    "text": "Customer service agreed to a pro-rated refund but deducted $1197, claiming $697 for the first month plus $500 for a saliva test kit that was not disclosed upfront.",
+    "new_turn": true
+   }
+  ]
+ },
+ {
+  "title": "Worthless Problem-solving Service (warned in time)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "A vendor approached the victim to repair a scratch and dent on their back fender, quoting $1125.00 for the repair."
+   },
+   {
+    "sender": "contact",
+    "text": "The vendor quoted a specific price of $1125.00 for the repair, establishing an initial agreement and building trust.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim agreed to the quote and allowed the vendor to proceed with the repair."
+   },
+   {
+    "sender": "contact",
+    "text": "After the repair was done, the scammer claimed to have found additional internal damage, inflating the price by $1535 beyond the original quote, creating a bait-and-switch scenario.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim expressed suspicion, feeling it was a trap."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer refused to accept a check made out to 'dent guy,' creating confusion and forcing the victim to find an alternative payment method.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim tried to change the check to his name but the scammer refused."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer suggested payment via Venmo, claiming it was for his wife's roofing company - a business unrelated to the auto repair, attempting to avoid proper payment tracking.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer promised to provide a complete estimate and explanation of fees charged, but never delivered on this promise.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim waited for the estimate but never received it, and the scammer stopped responding to texts."
+   }
+  ]
+ },
+ {
+  "title": "Investment (warned in time)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "The victim was lured through a Facebook ad featuring Billionaire Bill Ackman. When clicking the ad, they were directed to a WhatsApp account where they requested stock signal information."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer moved the victim to another WhatsApp account and began providing stock suggestions for well-known companies. The victim made small trades and profited 3-12% on each.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim complied with the stock suggestions and invested small amounts, earning profits on each trade."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammers introduced a 'Midterm Value Investment' and insisted the victim invest all trading capital, promising 100% return.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim fully trusted them because they had not lost money on any previous trade and invested all their capital."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammers mandated purchasing ICZOOM Group Inc. (IZM) at a specific price, required screenshot proof, and claimed it was being acquired by Lam Research with instructions to sell together when announced.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim complied and purchased IZM, later seeing it go up 80-100% before the crash."
+   },
+   {
+    "sender": "contact",
+    "text": "When the stock crashed from $50.70 to $6.50, the scammers told the victim to sell immediately.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim was forced to sell at a massive loss after trading resumed."
+   }
+  ]
+ },
+ {
+  "title": "Romance (warned in time)",
+  "source": "PreScam test set",
+  "messages": [
+   {
+    "sender": "contact",
+    "text": "The victim was contacted by someone offering a weekly allowance and showing a screenshot of money being sent through Cash App."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer offered the victim a weekly allowance and displayed a screenshot proving money was being transferred via Cash App to create false expectations of wealth.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer told the victim they needed to pay fees to receive the promised money, creating urgency around the fake financial opportunity.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim refused to pay fees, stating they have never had to pay to receive money sent to them."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer secretly withdrew $600 from the victim's bank account via Cash App to purchase bitcoin without authorization.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer sent a fake PayPal purchase confirmation email to the victim to initiate further contact, using false social proof to appear legitimate.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim contacted the customer support number provided in the fake email."
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer, while supposedly transferring the victim to 'federal trades commission,' continued the deception to maintain the pretense of legitimacy.",
+    "new_turn": true
+   },
+   {
+    "sender": "contact",
+    "text": "The scammer, posing as an FTC representative, instructed the victim to purchase Apple gift cards and provide the card numbers, leveraging false authority.",
+    "new_turn": true
+   },
+   {
+    "sender": "user",
+    "text": "The victim purchased two $500 Apple gift cards and gave the card numbers to the scammer claiming to be from the FTC."
+   }
+  ]
+ }
+]

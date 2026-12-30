@@ -1,0 +1,99 @@
+{
+  "chosen": "xgboost",
+  "medium": 0.48080572485923767,
+  "high": 0.6118937134742737,
+  "records": 11573,
+  "data_file": "prescam_full.json",
+  "models": {
+    "position": {
+      "auc": 0.7563941219536704,
+      "aupr": 0.4987274864067168,
+      "brier": 0.2035067732687694,
+      "threshold": 0.5699452252491284,
+      "early_flag_rate": 0.1213292117465224,
+      "conversations": 646,
+      "warned_rate": 0.23529411764705882,
+      "missed_escalation_rate": 0.7647058823529411,
+      "mean_rounds_notice": 2.0328947368421053,
+      "auc_ci": [
+        0.7360092594593919,
+        0.778365312295261
+      ],
+      "val_aupr": 0.5382367545844138
+    },
+    "tfidf_lr": {
+      "auc": 0.7889915829668727,
+      "aupr": 0.559870305898942,
+      "brier": 0.18557825074910192,
+      "threshold": 0.6739943136231048,
+      "early_flag_rate": 0.12364760432766615,
+      "conversations": 646,
+      "warned_rate": 0.38235294117647056,
+      "missed_escalation_rate": 0.6176470588235294,
+      "mean_rounds_notice": 1.6639676113360324,
+      "auc_ci": [
+        0.7698717518144862,
+        0.8123970269148952
+      ],
+      "val_aupr": 0.6194674678394372
+    },
+    "xgboost": {
+      "auc": 0.8128095377091697,
+      "aupr": 0.6122236110759878,
+      "brier": 0.16014602205080064,
+      "threshold": 0.6118937134742737,
+      "early_flag_rate": 0.1391035548686244,
+      "conversations": 646,
+      "warned_rate": 0.42879256965944273,
+      "missed_escalation_rate": 0.5712074303405572,
+      "mean_rounds_notice": 1.6895306859205776,
+      "auc_ci": [
+        0.795446222552467,
+        0.8315732559163057
+      ],
+      "val_aupr": 0.6350495252334263
+    }
+  },
+  "verbatim": {
+    "auc": 0.8142426823491131,
+    "aupr": 0.6268489640058845,
+    "brier": 0.15777784179305349,
+    "threshold": 0.6118937134742737,
+    "early_flag_rate": 0.09350850077279753,
+    "conversations": 646,
+    "warned_rate": 0.3591331269349845,
+    "missed_escalation_rate": 0.6408668730650156,
+    "mean_rounds_notice": 1.5517241379310345
+  },
+  "policies": {
+    "Risk score only": {
+      "conversations": 646,
+      "warned_rate": 0.42879256965944273,
+      "missed_escalation_rate": 0.5712074303405572,
+      "mean_rounds_notice": 1.6895306859205776,
+      "turns_interrupted": 0.22989690721649483
+    },
+    "Signals only": {
+      "conversations": 646,
+      "warned_rate": 0.6300309597523219,
+      "missed_escalation_rate": 0.36996904024767807,
+      "mean_rounds_notice": 2.614250614250614,
+      "turns_interrupted": 0.5484536082474227
+    },
+    "Combined policy": {
+      "conversations": 646,
+      "warned_rate": 0.6857585139318886,
+      "missed_escalation_rate": 0.3142414860681114,
+      "mean_rounds_notice": 2.5191873589164784,
+      "turns_interrupted": 0.5752577319587628
+    },
+    "Combined, payment hold (level 3+)": {
+      "conversations": 646,
+      "warned_rate": 0.4628482972136223,
+      "missed_escalation_rate": 0.5371517027863777,
+      "mean_rounds_notice": 2.210702341137124,
+      "turns_interrupted": 0.3391752577319588
+    }
+  },
+  "tactic_macro_f1": 0.5360461488821252
+}
